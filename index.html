@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>I Love You Heart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Твій код з ТТ (адаптований) */
+        body {
+            background-color: #050505;
+            color: #ff4d6d;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .heart-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        .text-particle {
+            position: absolute;
+            font-size: 10px;
+            white-space: nowrap;
+            text-shadow: 0 0 5px rgba(255, 77, 109, 0.8);
+            animation: appear 2s ease-in-out forwards;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: scale(0); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Ефект сканування з твого коду */
+        .scanline {
+            width: 100%; height: 100px; z-index: 10;
+            background: linear-gradient(0deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+            position: absolute; bottom: 100%; animation: scanline 6s linear infinite;
+        }
+        @keyframes scanline { 0% { bottom: 100%; } 100% { bottom: -100px; } }
+    </style>
+</head>
+<body>
+
+<div class="scanline"></div>
+<div class="heart-container" id="heart"></div>
+
+<script>
+    const container = document.getElementById('heart');
+    const text = "I LOVE YOU";
+    const totalParticles = 150; // Скільки написів буде
+
+    // Математична формула серця
+    for (let i = 0; i < totalParticles; i++) {
+        const t = (i / totalParticles) * 2 * Math.PI;
+        
+        // Рівняння серця (x та y)
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+        const span = document.createElement('span');
+        span.className = 'text-particle';
+        span.innerText = text;
+        
+        // Розміщення на екрані
+        const posX = x * 15 + 250; 
+        const posY = y * 15 + 250;
+
+        span.style.left = posX + 'px';
+        span.style.top = posY + 'px';
+        
+        // Випадкова затримка появи
+        span.style.animationDelay = (i * 0.02) + 's';
+
+        container.appendChild(span);
+    }
+</script>
+
+</body>
+</html>
